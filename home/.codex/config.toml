@@ -1,6 +1,6 @@
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
-service_tier = "ultrafast"
+service_tier = "default"
 [desktop]
 followUpQueueMode = "queue"
 appearanceTheme = "dark"

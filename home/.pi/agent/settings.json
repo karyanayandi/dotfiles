@@ -16,7 +16,7 @@
   "images": {
     "blockImages": false
   },
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.7.0",
   "outputPad": 1,
   "packages": [
     "git:github.com/DietrichGebert/ponytail",
@@ -49,7 +49,10 @@
     "openai/gpt-6.1-terra": "xhigh",
     "openai/gpt-6-luna": "max"
   },
-  "extensions": ["-builtin:mcp", "-extensions/summaries/index.ts"],
+  "extensions": [
+    "-builtin:mcp",
+    "-extensions/summaries/index.ts"
+  ],
   "deviceId": "3dcc8fa1-0ae2-46c9-99f9-a0a6e55df560",
   "piBolt": {
     "packages": [],

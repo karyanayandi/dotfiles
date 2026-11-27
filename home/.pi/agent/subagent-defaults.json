@@ -1,4 +1,4 @@
 {
-  "model": "openai/gpt-6.1-terra",
-  "reasoningEffort": "high"
+  "model": "openai/gpt-6.2-sol",
+  "reasoningEffort": "medium"
 }
