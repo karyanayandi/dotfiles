@@ -17,20 +17,35 @@
       "content": { "mod": "matugen-terminals-bar" }
     },
     {
-      "id": "main",
-      "type": "block",
-      "content": {
-        "tab": "active",
-        "pane": {
-          "header": { "content": { "mod": "terminals-pane" }, "height": 38 },
+      "id": "body",
+      "type": "row",
+      "gap": 8,
+      "children": [
+        {
+          "id": "sidebar",
+          "type": "block",
+          "size": { "px": 268 },
+          "hidden": true,
           "background": "surface",
-          "border": { "width": 1, "color": "border" },
-          "focus": { "width": 1, "color": "accent" },
-          "radius": 12,
-          "gap": 8,
-          "lone": true
+          "content": { "mod": "agents" }
+        },
+        {
+          "id": "main",
+          "type": "block",
+          "content": {
+            "tab": "active",
+            "pane": {
+              "header": { "content": { "mod": "terminals-pane" }, "height": 38 },
+              "background": "surface",
+              "border": { "width": 1, "color": "border" },
+              "focus": { "width": 1, "color": "accent" },
+              "radius": 12,
+              "gap": 8,
+              "lone": true
+            }
+          }
         }
-      }
+      ]
     }
   ],
   "floating": [

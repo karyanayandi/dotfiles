@@ -88,6 +88,12 @@
     "ctrl-k": "vim-navigation.up",
     "ctrl-l": "vim-navigation.right"
   },
+  "layout:matugen": {
+    "alt-b": "mod.open:agent-picker"
+  },
+  "layout:matugen-herdr": {
+    "alt-b": "mod.open:agent-picker"
+  },
   "terminal": {
     "ctrl-backspace": "send:\u0017",
     "ctrl-left": "send:\u001bb",

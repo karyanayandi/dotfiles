@@ -6,6 +6,18 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const layout = JSON.parse(fs.readFileSync(path.join(root, 'layouts/matugen.json')));
 assert.equal(layout.children[0].content.mod, 'matugen-terminals-bar');
+const keys = JSON.parse(fs.readFileSync(path.join(root, 'keys.json')));
+const sidebar = layout.children[1].children.find((node) => node.id === 'sidebar');
+assert.equal(keys.global['alt-b'], `layout.toggle:${sidebar.id}`);
+assert.equal(sidebar.hidden, true);
+assert.equal(sidebar.content.mod, 'agents');
+assert.equal(keys.global['ctrl-shift-b'], `layout.toggle:${sidebar.id}`);
+for (const name of ['matugen', 'matugen-herdr']) {
+  assert.equal(keys[`layout:${name}`]['alt-b'], 'mod.open:agent-picker');
+}
+const picker = JSON.parse(fs.readFileSync(path.join(root, 'mods/agent-picker/mod.json')));
+assert.equal(picker.place, 'none');
+assert.equal(picker.overlay.kind, 'popup');
 const source = fs.readFileSync(path.join(root, 'mods/matugen-terminals-bar/main.js'), 'utf8');
 
 function render(palette, activeSpace, windowState) {
