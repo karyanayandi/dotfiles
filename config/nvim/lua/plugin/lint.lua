@@ -261,19 +261,14 @@ return {
     })
 
     vim.keymap.set("n", "<leader>ll", function()
-      if not auto_lint then
-        auto_lint = true
-        vim.notify("Automatic linting enabled", vim.log.levels.INFO)
-      end
-      run_lint(vim.api.nvim_get_current_buf(), true)
-    end, { desc = "Enable automatic linting and lint current file" })
-
-    vim.keymap.set("n", "<leader>lL", function()
+      auto_lint = not auto_lint
       if auto_lint then
-        auto_lint = false
+        vim.notify("Automatic linting enabled", vim.log.levels.INFO)
+        run_lint(vim.api.nvim_get_current_buf(), true)
+      else
         cancel_pending_lint()
         vim.notify("Automatic linting disabled", vim.log.levels.INFO)
       end
-    end, { desc = "Disable automatic linting" })
+    end, { desc = "Toggle automatic linting" })
   end,
 }
