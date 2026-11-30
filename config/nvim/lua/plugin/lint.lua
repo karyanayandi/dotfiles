@@ -202,37 +202,48 @@ return {
       end)
     end
 
+    local auto_lint = false
     local lint_timer = nil
 
-    local function immediate_lint(bufnr)
+    local function cancel_pending_lint()
       if lint_timer then
-        vim.fn.timer_stop(lint_timer)
+        lint_timer:close()
         lint_timer = nil
       end
+    end
+
+    local function immediate_lint(bufnr)
+      cancel_pending_lint()
       run_lint(bufnr)
     end
 
     local function debounced_lint(bufnr, delay)
-      if lint_timer then
-        vim.fn.timer_stop(lint_timer)
-        lint_timer = nil
-      end
-      lint_timer = vim.defer_fn(function()
-        lint_timer = nil
-        run_lint(bufnr)
+      cancel_pending_lint()
+      local timer
+      timer = vim.defer_fn(function()
+        if lint_timer == timer then
+          lint_timer = nil
+          run_lint(bufnr)
+        end
       end, delay or 300)
+      lint_timer = timer
     end
 
     vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
       group = lint_augroup,
       callback = function(args)
-        immediate_lint(args.buf)
+        if auto_lint then
+          immediate_lint(args.buf)
+        end
       end,
     })
 
     vim.api.nvim_create_autocmd("InsertLeave", {
       group = lint_augroup,
       callback = function(args)
+        if not auto_lint then
+          return
+        end
         local bufnr = args.buf
         -- file-based linters can't lint unsaved changes; skip unless a linter uses stdin
         if vim.bo[bufnr].modified and not has_stdin_linter(bufnr, vim.bo[bufnr].filetype) then
@@ -250,7 +261,19 @@ return {
     })
 
     vim.keymap.set("n", "<leader>ll", function()
+      if not auto_lint then
+        auto_lint = true
+        vim.notify("Automatic linting enabled", vim.log.levels.INFO)
+      end
       run_lint(vim.api.nvim_get_current_buf(), true)
-    end, { desc = "Trigger linting for current file" })
+    end, { desc = "Enable automatic linting and lint current file" })
+
+    vim.keymap.set("n", "<leader>lL", function()
+      if auto_lint then
+        auto_lint = false
+        cancel_pending_lint()
+        vim.notify("Automatic linting disabled", vim.log.levels.INFO)
+      end
+    end, { desc = "Disable automatic linting" })
   end,
 }
