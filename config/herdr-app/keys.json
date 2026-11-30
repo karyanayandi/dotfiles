@@ -91,7 +91,7 @@
   },
   "layout:matugen": {
     "alt-b": "mod.open:agent-picker",
-    "alt-f": "matugen-terminals-bar.fullscreen"
+    "alt-f": "pane.zoom"
   },
   "layout:matugen-herdr": {
     "alt-b": "mod.open:agent-picker"

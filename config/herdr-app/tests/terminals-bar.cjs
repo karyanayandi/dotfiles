@@ -8,7 +8,7 @@ const layout = JSON.parse(fs.readFileSync(path.join(root, 'layouts/matugen.json'
 assert.equal(layout.children[0].content.mod, 'matugen-terminals-bar');
 const keys = JSON.parse(fs.readFileSync(path.join(root, 'keys.json')));
 const matugenKeys = keys['layout:matugen'];
-assert.equal(matugenKeys['alt-f'], 'matugen-terminals-bar.fullscreen');
+assert.equal(matugenKeys['alt-f'], 'pane.zoom');
 assert.equal(keys.global['ctrl-shift-p'], 'app.palette');
 assert.equal(matugenKeys['ctrl-p'], undefined);
 assert.equal(keys.global['alt-s'], 'pane.split:right');
