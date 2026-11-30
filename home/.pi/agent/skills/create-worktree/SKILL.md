@@ -7,13 +7,15 @@ description:
 
 # create-worktree
 
+Detect the current host first. Apply the host-specific command rules below
+before any inventory or lifecycle command. Use native Git worktrees in Herdr CLI
+and Desktop. Use workmux only in tmux.
+
 Read [shared lifecycle procedure](references/sync.md) first. Inventory and
 reconcile before the action. Reconcile again after it. Execute the steps; do not
 only print commands.
 
 For sync only, run the reconciliation procedure without creating a branch.
 Otherwise resolve the requested branch and base. Reuse its existing checkout. If
-none exists, run `workmux add -b <branch>` from the requested base checkout (or
-pass `--base <ref>`). For an existing PR use `workmux add -b --pr <url>`. Read
-the resulting handle and absolute path from `workmux list --json`. Enroll the
-checkout and reconcile.
+none exists, use the creation command for the detected host in the shared
+procedure. Enroll the resulting checkout and reconcile.

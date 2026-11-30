@@ -7,6 +7,10 @@ description:
 
 # merge-pr
 
+Detect the current host first. Apply the host-specific command rules below
+before any inventory or lifecycle command. Use native Git worktrees in Herdr CLI
+and Desktop. Use workmux only in tmux.
+
 Read [shared lifecycle procedure](../create-worktree/references/sync.md) first.
 Inventory and reconcile before the action. Reconcile again after it. Execute the
 steps; do not only print commands.

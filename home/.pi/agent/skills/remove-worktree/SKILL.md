@@ -6,11 +6,14 @@ description:
 
 # remove-worktree
 
+Detect the current host first. Apply the host-specific command rules below
+before any inventory or lifecycle command. Use native Git worktrees in Herdr CLI
+and Desktop. Use workmux only in tmux.
+
 Read [shared lifecycle procedure](../create-worktree/references/sync.md) first.
 Inventory and reconcile before the action. Reconcile again after it. Execute the
 steps; do not only print commands.
 
-Identify the exact checkout. Apply retirement safety checks. From the primary
-checkout run `workmux remove --keep-branch <handle>`. Keep the branch unless
-deletion was explicitly requested and its commits are safe. Do not close a
-remote PR implicitly. Verify the checkout is gone and retire its views.
+Identify the exact checkout. Apply retirement safety checks. Use the selected
+backend’s remove command from a surviving checkout. Preserve the branch. Do not
+close a remote PR implicitly. Verify checkout removal before retiring its views.
