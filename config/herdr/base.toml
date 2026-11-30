@@ -34,6 +34,22 @@ width = "80%"
 height = "80%"
 
 [[keys.command]]
+key = "alt+o"
+type = "popup"
+command = 'exec python3 "${XDG_CONFIG_HOME:-$HOME/.config}/herdr/worktree-menu.py" cli'
+description = "Open worktree menu"
+width = "80%"
+height = "60%"
+
+[[keys.command]]
+key = "prefix+o"
+type = "popup"
+command = 'exec python3 "${XDG_CONFIG_HOME:-$HOME/.config}/herdr/worktree-menu.py" cli'
+description = "Open worktree menu"
+width = "80%"
+height = "60%"
+
+[[keys.command]]
 key = "ctrl+h"
 type = "plugin_action"
 command = "vim-herdr-navigation.left"

@@ -72,12 +72,51 @@ Ctrl+H (backspace on some terminals), and Ctrl+J (line feed). Use the existing
 Alt/prefix keys to leave programs that capture these keys. Tmux files do not
 change. If tmux runs inside Herdr, Herdr is the outer navigation target.
 
+## Worktree menu
+
+Press **Alt+o** in a local Git terminal in either Herdr frontend. In the
+CLI, **Ctrl+Space, o** also opens the menu. Desktop shows a popup like the
+**Alt+b** agent picker. Use the arrow keys or **j/k** to select an action,
+**Enter** to open it, or **Escape** to close the popup. Branch choices, text inputs,
+confirmations, and errors stay in the popup. LazyGit opens in a terminal
+preview. Desktop does not need `fzf`.
+
+- **Add** starts a branch at the current checkout's commit. **Add w/branch**
+  opens a local branch or checks out a remote-tracking branch. **Add w/prompt**
+  starts Pi in the new checkout.
+- **Open** lists Git checkouts. **Dashboard** shows which checkouts are open.
+  On Desktop, Dashboard lists only linked worktrees. Select a checkout to
+  open or focus its workspace or space.
+  Use **Alt+b** for the frontend's sidebar or agent list.
+- **Merge** rebases the topic onto the selected checked-out branch. It then
+  fast-forwards that branch and removes the topic checkout. This can rewrite
+  topic commits. If a rebase conflicts, use **Resolve merge** to open LazyGit in
+  the affected checkout. Finish or abort the rebase before you retry Merge.
+- **Remove** removes the checkout and closes its matching view. **Close** ends
+  the view's terminals but keeps the checkout. Cleanup keeps local branches.
+- **Create pull request** runs `gh pr create` in the current checkout. On
+  Desktop, enter a published head branch, title, and description. Desktop
+  does not push or fork for you. Choose whether to remove the checkout after
+  GitHub creates the pull request.
+
+Install `python3`. The CLI uses `fzf`; Desktop uses `hc`. Pi, LazyGit, and `gh`
+are only needed for their menu actions. Stow `herdr/worktree-menu.py` and
+`herdr-app/mods/worktree-menu/` with the Herdr configs. If Desktop does not
+pick up the new keys or mod, restart Desktop.
+
+The menu creates worktrees in a sibling `<repo>__worktrees` directory. It
+can open existing checkouts in other directories. It does not call Workmux,
+copy its hooks and file setup, or sync or close views in other frontends.
+Removal stops if the checkout has
+changes, untracked or ignored files, or a view with an active foreground
+program. Close other views of a checkout before you remove it.
+
 ## Limits
 
 - Herdr tab shortcuts use indexes 1–9. There is no tmux-style tab 0 binding.
 - Alt+: has no tmux command prompt in Herdr.
-- Alt+o, Alt+p, prefix+o, and prefix+p are not mapped. The Workmux menu and
-  dashboard use tmux commands. Do not call them from these Herdr bindings.
+- Alt+p and prefix+p do not open the tmux Workmux dashboard. Use **Dashboard**
+  in the Herdr worktree menu to list Git checkouts.
 - Prefix+Ctrl+f has no combined tmux-fzf menu. Use the workspace picker or help.
 - TPM install/update keys, tmux-resurrect save/restore keys, and tmux-yank copy
   keys do not apply to Herdr. Herdr manages its own persistent sessions and
