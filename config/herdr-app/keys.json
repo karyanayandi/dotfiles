@@ -90,7 +90,8 @@
     "ctrl-l": "vim-navigation.right"
   },
   "layout:matugen": {
-    "alt-b": "mod.open:agent-picker"
+    "alt-b": "mod.open:agent-picker",
+    "alt-f": "matugen-terminals-bar.fullscreen"
   },
   "layout:matugen-herdr": {
     "alt-b": "mod.open:agent-picker"

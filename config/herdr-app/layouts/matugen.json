@@ -35,7 +35,7 @@
           "content": {
             "tab": "active",
             "pane": {
-              "header": { "content": { "mod": "terminals-pane" }, "height": 38 },
+              "header": { "content": { "mod": "matugen-terminals-pane" }, "height": 38 },
               "background": "surface",
               "border": { "width": 1, "color": "border" },
               "focus": { "width": 1, "color": "accent" },

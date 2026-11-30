@@ -2,7 +2,7 @@
 
 import { View, div, svg, image } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, panes, run, theme, home, openOverlay, window as win } from "herdr";
+import { spaces, panes, run, theme, home, openOverlay, nextCommand, window as win } from "herdr";
 
 function folder(cwd) {
   if (!cwd) return "";
@@ -80,6 +80,14 @@ function iconButton(id, icon, onClick, C) {
 }
 
 export default class TerminalsBar extends View {
+  init(_props, cx) {
+    cx.spawn(async () => {
+      for (;;) {
+        if (await nextCommand() === "fullscreen") window.toggle_fullscreen();
+      }
+    });
+  }
+
   render() {
     const t = theme();
     const C = {
@@ -168,7 +176,6 @@ export default class TerminalsBar extends View {
           .children(space.tabs.map(tab)),
       )
       .child(div().flex_1())
-      .child(iconButton("tm-keys", "command", () => run("app.palette"), C))
       .child(iconButton("tm-new", "plus", () => run("tab.new", { space: space.id }), C))
       .when(Boolean(w.buttons), (el) =>
         el.child(
