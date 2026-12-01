@@ -37,6 +37,8 @@ paru -S --needed \
   gvfs \
   gzip \
   helium-browser-bin \
+  herdr \
+  herdr-app-bin \
   hyprcursor \
   hyprpicker \
   imv \
@@ -91,6 +93,7 @@ paru -S --needed \
   sof-firmware \
   starship \
   stow \
+  tailscale \
   tela-icon-theme \
   tmux \
   trash-cli \
