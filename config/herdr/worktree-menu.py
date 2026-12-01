@@ -148,7 +148,8 @@ class Frontend:
         identity, view = self.view(path)
         if self.desktop:
             if not identity:
-                self.app('space.new', '--folder', path, '--name', f'{root.name}:{path.name}')
+                name = root.name if path == root else f'{root.name}:{path.name}'
+                self.app('space.new', '--folder', path, '--name', name)
                 identity, view = self.view(path)
                 if not identity:
                     raise ValueError(f'Checkout is ready, but no Desktop space opened for {path}.')
@@ -170,6 +171,24 @@ class Frontend:
         else:
             self.cli('worktree', 'open', '--cwd', root, '--path', path, '--focus')
 
+    def focus_merge_destination(self, root, path):
+        if path == root:
+            projects = [space for space in self.spaces() if space['machine'] is None and space['name'] == root.name]
+            if projects:
+                terminals = inventory('hc', 'ls', '--json')['terminals']
+                addresses = {terminal['address'] for terminal in terminals
+                             if terminal['state'] == 'live' and terminal.get('cwd')
+                             and Path(terminal['cwd']).resolve() == path}
+                matches = [[tab for tab in space['tabs']
+                            if any(term['terminal'] in addresses for term in tab['terminals'])]
+                           for space in projects]
+                verified = [tabs for tabs in matches if tabs]
+                if len(verified) == 1:
+                    tab = max(verified[0], key=lambda tab: tab['active'])
+                    self.app('tab.select', '--id', tab['id'])
+                    return
+        self.open(root, path)
+
     def terminals(self, identity, view):
         if not identity:
             return []
@@ -183,9 +202,9 @@ class Frontend:
     def require_idle(self, identity, view, path):
         for terminal in self.terminals(identity, view):
             if self.desktop:
-                foreground = terminal['foreground']
-                cwd = terminal['cwd']
-                idle = foreground is not None and foreground['pid'] == terminal['pid']
+                foreground = terminal.get('foreground')
+                cwd = terminal.get('cwd')
+                idle = foreground is not None and foreground['pid'] == terminal.get('pid')
             else:
                 foreground = terminal['foreground_processes']
                 idle = len(foreground) == 1 and foreground[0]['pid'] == terminal['shell_pid']
@@ -205,12 +224,16 @@ class Frontend:
             self.cli('workspace', 'close', identity)
 
 
+def checkout_status(path, *, include_ignored):
+    ignored = ('--ignored=matching',) if include_ignored else ()
+    return git(path, 'status', '--porcelain', '--untracked-files=all', *ignored,
+               '--ignore-submodules=none', capture=True)
+
+
 def require_clean(path, fields, *, removing):
     if not fields.get('branch', '').startswith('refs/heads/') or 'locked' in fields or 'prunable' in fields:
         raise ValueError(f'Checkout is locked, detached, or unavailable: {path}')
-    ignored = ('--ignored=matching',) if removing else ()
-    if git(path, 'status', '--porcelain', '--untracked-files=all', *ignored,
-           '--ignore-submodules=none', capture=True):
+    if checkout_status(path, include_ignored=removing):
         raise ValueError(f'Checkout is not clean: {path}')
     for state in ('MERGE_HEAD', 'rebase-apply', 'rebase-merge', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'sequencer'):
         location = git(path, 'rev-parse', '--path-format=absolute', '--git-path', state, capture=True)
@@ -225,7 +248,7 @@ def require_unchanged(root, path, fields, *, removing=True):
 
 
 def retire(frontend, ui, root, path, fields, destination=None, *, approved=False):
-    require_unchanged(root, path, fields)
+    require_unchanged(root, path, fields, removing=destination is None)
     identity, view = frontend.view(path)
     frontend.require_idle(identity, view, path)
     guard = view_guard(view) if frontend.desktop else None
@@ -233,21 +256,48 @@ def retire(frontend, ui, root, path, fields, destination=None, *, approved=False
         base, base_fields = destination
         require_unchanged(root, base, base_fields, removing=False)
         label = base_fields['branch'].removeprefix('refs/heads/')
-        ui.confirm(f'Rebase onto {label}, merge and remove {path.name} (keep branch)', 'Merge', guard)
-        require_unchanged(root, path, fields)
+        keep_checkout = any(line.startswith(b'!! ') for line in checkout_status(path, include_ignored=True).split(b'\n'))
+        if keep_checkout:
+            close_view = ' and close its view' if identity else ''
+            ui.confirm(f'{path.name} has ignored files. Merge into {label} without rebase{close_view}?',
+                       'Merge and keep checkout', guard)
+        else:
+            ui.confirm(f'Rebase onto {label}, merge and remove {path.name} (keep branch)', 'Merge', guard)
+        require_unchanged(root, path, fields, removing=not keep_checkout)
         require_unchanged(root, base, base_fields, removing=False)
         current, view = frontend.view(path)
         if current != identity:
             raise ValueError('View changed. No merge performed.')
         frontend.require_idle(identity, view, path)
-        git(path, 'rebase', '--no-update-refs', '--no-autostash', base_fields['HEAD'])
-        require_unchanged(root, base, base_fields, removing=False)
-        topic = worktrees(root)[path]
-        if topic.get('branch') != fields['branch']:
-            raise ValueError('Topic branch changed. No merge or cleanup performed.')
-        git(base, 'merge', '--ff-only', '--no-overwrite-ignore', topic['HEAD'])
-        git(base, 'merge-base', '--is-ancestor', topic['HEAD'], 'HEAD')
-        fields = topic
+        if keep_checkout:
+            git(base, 'merge', '--ff', '--no-edit', '--no-autostash', '--no-overwrite-ignore', fields['HEAD'])
+        else:
+            git(path, 'rebase', '--no-update-refs', '--no-autostash', base_fields['HEAD'])
+            require_unchanged(root, base, base_fields, removing=False)
+            topic = worktrees(root)[path]
+            if topic.get('branch') != fields['branch']:
+                raise ValueError('Topic branch changed. No merge or cleanup performed.')
+            git(base, 'merge', '--ff-only', '--no-overwrite-ignore', topic['HEAD'])
+            fields = topic
+        git(base, 'merge-base', '--is-ancestor', fields['HEAD'], 'HEAD')
+        if frontend.desktop:
+            try:
+                frontend.focus_merge_destination(root, base)
+            except (ValueError, OSError, subprocess.CalledProcessError) as error:
+                raise ValueError(f'Merged into {label}, but could not open its space. Source kept: {error}') from error
+        if keep_checkout:
+            message = f'Merged into {label}. Ignored files and checkout kept.'
+            if identity:
+                try:
+                    current, view = frontend.view(path)
+                    if current != identity or (frontend.desktop and view_guard(view) != guard):
+                        raise ValueError('View changed.')
+                    frontend.require_idle(identity, view, path)
+                    frontend.close(path, identity)
+                except (ValueError, OSError, subprocess.CalledProcessError) as error:
+                    raise ValueError(f'{message} Could not close the view: {error}') from error
+                message += ' View closed.'
+            return {'message': message}
     elif not approved:
         ui.confirm(f'Remove checkout {path.name} and close its view (keep branch)', 'Remove', guard)
     require_unchanged(root, path, fields)
@@ -355,7 +405,7 @@ def main(frontend, ui, action=None):
             base = pick_checkout(ui, 'Destination branch', {item: rows[item] for item in (root, *topics)
                                                         if item != path and 'branch' in rows[item]})
             destination = (base, rows[base])
-        retire(frontend, ui, root, path, topics[path], destination)
+        return retire(frontend, ui, root, path, topics[path], destination)
     elif action == 'resolve merge':
         path = pick_checkout(ui, 'Resolve in LazyGit', rows)
         if frontend.desktop:
@@ -394,7 +444,9 @@ def popup(action, answers):
 
 def launch():
     try:
-        main(Frontend('cli'), Prompts())
+        result = main(Frontend('cli'), Prompts())
+        if result and result.get('message'):
+            input(f"{result['message']}\nPress Enter to close. ")
     except (Cancelled, KeyboardInterrupt):
         pass
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
