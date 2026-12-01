@@ -57,7 +57,7 @@
     "alt-d": "window.close",
     "alt-,": "space.rename",
     "alt-.": "tab.rename",
-    "alt-m": "mod.open:picker",
+    "alt-m": "mod.open:space-picker",
     "alt-o": "mod.open:worktree-menu",
     "alt-=": "mod.open:picker",
     "alt-b": "layout.toggle:sidebar",

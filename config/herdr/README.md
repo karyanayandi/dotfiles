@@ -13,7 +13,8 @@ bindings. Herdr tabs replace tmux windows.
 | Help | Alt+? | ? |
 | Detach | Alt+d | d |
 | Reload config | Alt+r | Shift+r |
-| Select workspace | Alt+m, Alt+= | m, backslash |
+| Open the spaces-only switcher | Alt+m | — |
+| Open the default picker | Alt+= | m, backslash |
 | Rename workspace | Alt+, | , |
 | New tab | Alt+w | w |
 | Rename tab | Alt+. | . |
@@ -26,9 +27,11 @@ bindings. Herdr tabs replace tmux windows.
 | Toggle Herdr sidebar | Alt+b | b |
 | Shell popup | Alt+t | — |
 
-Alt+b opens the Herdr sidebar, not the Workmux sidebar. The workspace picker
-replaces the tmux-fzf session picker. It does not manage separate Herdr server
-sessions. The help view replaces the tmux-fzf key list.
+Alt+b opens the Herdr sidebar, not the Workmux sidebar. Alt+m lists workspaces
+without tabs in CLI and Desktop. Use j/k to move, l or Enter to select, and h
+or Escape to close. The CLI switcher requires `python3` and `fzf`. It does not
+list separate Herdr server sessions. Desktop keeps the mouse Go to menu and
+Alt+= for the default picker. The help view replaces the tmux-fzf key list.
 
 ## Desktop app
 

@@ -10,7 +10,7 @@ switch_workspace = "alt+shift+1..9"
 help = ["prefix+?", "alt+?"]
 detach = ["prefix+d", "alt+d"]
 reload_config = ["prefix+shift+r", "alt+r"]
-workspace_picker = ['prefix+\', "prefix+m", "alt+m", "alt+="]
+workspace_picker = ['prefix+\', "prefix+m", "alt+="]
 rename_workspace = ["prefix+comma", "alt+comma"]
 new_tab = ["prefix+w", "alt+w"]
 rename_tab = ["prefix+period", "alt+period"]
@@ -32,6 +32,14 @@ type = "popup"
 command = 'exec "${SHELL:-/bin/sh}"'
 width = "80%"
 height = "80%"
+
+[[keys.command]]
+key = "alt+m"
+type = "popup"
+command = 'exec python3 "${XDG_CONFIG_HOME:-$HOME/.config}/herdr/workspace-picker.py"'
+description = "Switch workspace"
+width = "50%"
+height = "60%"
 
 [[keys.command]]
 key = "alt+o"
