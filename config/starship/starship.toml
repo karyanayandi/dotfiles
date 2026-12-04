@@ -1,7 +1,8 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = false
-command_timeout = 2000
+command_timeout = 5000
+scan_timeout = 1000
 
 [character]
 success_symbol = "[❯](bold green)"
