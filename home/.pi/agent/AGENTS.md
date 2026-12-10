@@ -28,18 +28,6 @@
 
 ## Work quality and continuity
 
-- At the start of a task, read the relevant progress notes in `docs/`.
-  During the task, keep Markdown notes in `docs/` up to date with completed
-  work, work in progress, remaining work, blockers, and validation results.
-  Include the context and next steps a new agent needs to continue. Update the
-  notes before stopping and when the task is complete. Never commit these
-  notes. If the user asks to change `AGENTS.md` only, do not create or update
-  progress notes.
-- Do not speculate about token budgets, remaining context, or time left. Do not
-  narrate internal resource accounting or invent deadlines.
-- Never use perceived token, context, or time pressure to rush work, reduce the
-  requested scope, skip investigation or validation, or settle for a partial or
-  lower-quality fix.
 - When context fills, rely on Pi's supported compaction mechanism and continue
   working. Preserve the task, constraints, decisions, relevant files, exact
   diagnostics, validation results, and next steps across compaction. Re-read
@@ -146,11 +134,11 @@
 
 - Always use a custom tab group with a project-specific name and an explicit
   color when using Playwriter. Never use the default Playwriter tab group.
-- Keep all tabs used by Playwriter in that project's group. Do not use, move,
-  or close tabs from other projects. This prevents conflicts when Playwriter
-  runs in more than one project.
-- Prefer the current active tab only if it belongs to that project's group.
-  Open a new tab in that group only when the task requires it.
+- Keep all tabs used by Playwriter in that project's group. Do not use, move, or
+  close tabs from other projects. This prevents conflicts when Playwriter runs
+  in more than one project.
+- Prefer the current active tab only if it belongs to that project's group. Open
+  a new tab in that group only when the task requires it.
 
 ## Git
 
