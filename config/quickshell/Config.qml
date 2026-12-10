@@ -2,9 +2,9 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    // Lock after five idle minutes. Zero disables automatic locking.
-    property int lockTimeout: 300
-    property int lockDisplayOffTimeout: 600
+    // Zero disables automatic idle locking and display-off; manual/logind/sleep locking still work.
+    property int lockTimeout: 0
+    property int lockDisplayOffTimeout: 0
     // Opt in to automatic suspend; manual/lid sleep still locks through logind.
     property int lockSuspendTimeout: 0
     // Arch's system-local-login supports the system authentication stack.

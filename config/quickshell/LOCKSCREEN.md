@@ -18,8 +18,8 @@ Requires Quickshell 0.3.1, a compositor supporting `ext-session-lock-v1` and idl
 
 | Setting | Default |
 | --- | --- |
-| `lockTimeout` | 300 |
-| `lockDisplayOffTimeout` | 600 |
+| `lockTimeout` | 0, disabled |
+| `lockDisplayOffTimeout` | 0, disabled |
 | `lockSuspendTimeout` | 0, disabled |
 
 Zero disables each timer independently. Idle monitors respect compositor idle inhibitors and pause when an MPRIS player's app and track title match the focused window. Background windows and windows on other workspaces do not suppress locking. Display-off supports Hyprland and Niri; input restores displays. Automatic suspend is opt-in and uses `systemctl suspend`, not the old swayidle `suspend-then-hibernate`. Both display-off and automatic suspend wait for the compositor's secure confirmation.
