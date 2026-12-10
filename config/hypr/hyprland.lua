@@ -87,6 +87,11 @@ hl.device {
   sensitivity = -0.5,
 }
 
+hl.device {
+  name = "sony-computer-entertainment-wireless-controller-touchpad",
+  enabled = false,
+}
+
 -- Touchpad workspace swipe
 hl.gesture {
   fingers = 3,
