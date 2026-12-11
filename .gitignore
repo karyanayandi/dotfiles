@@ -55,6 +55,7 @@ known_hosts.old
 **/.pi/agent/git/**
 **/.pi/agent/missions/**
 **/.pi/agent/cache/**
+**/.pi/agent/crashes.json
 **/hicolor/**
 mimeinfo.cache
 **.desktop
