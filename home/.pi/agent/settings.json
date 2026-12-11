@@ -16,7 +16,7 @@
   "images": {
     "blockImages": false
   },
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.0",
   "outputPad": 1,
   "packages": [
     "git:github.com/DietrichGebert/ponytail",
