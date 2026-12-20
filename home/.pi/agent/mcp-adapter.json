@@ -30,12 +30,6 @@
       "url": "https://mcp.firecrawl.dev/v2/mcp-oauth",
       "directTools": true
     },
-    "code-index-mcp": {
-      "type": "stdio",
-      "command": "/home/karyana/.local/bin/code-index-mcp",
-      "args": [],
-      "directTools": true
-    },
     "rea": {
       "type": "stdio",
       "command": "bunx",

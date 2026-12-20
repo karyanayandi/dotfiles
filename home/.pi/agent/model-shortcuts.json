@@ -1,6 +1,6 @@
 {
   "ctrl+1": {
-    "model": "openai/gpt-6.2-astra",
+    "model": "openai/gpt-6.3-astra",
     "thinkingLevel": "low"
   },
   "ctrl+2": {

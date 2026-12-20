@@ -1,4 +1,4 @@
 {
-  "model": "openai/gpt-6-luna",
-  "reasoningEffort": "max"
+  "model": "openai/gpt-6.1-terra",
+  "reasoningEffort": "medium"
 }

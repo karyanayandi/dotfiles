@@ -5,20 +5,23 @@
 - Read the closest project-specific `AGENTS.md` before changing code.
 - If a user asks to update `AGENTS.md` only, edit only `AGENTS.md`. Do not
   change source files, dependencies, lockfiles, or generated files.
-- Before code search, use `code-index-mcp`. Select the project with
-  `set_project_path`. Check `get_settings_info`.
-- Keep the file watcher off. Call `configure_file_watcher` with `enabled=false`,
-  then call `set_project_path` again for the same project. Check that
-  `get_file_watcher_status` reports `active=false` before you build a deep
-  index.
-- Use `search_code_advanced` and `find_files` for code context. Follow search
-  pagination with `start_index` when `has_more=true`. Use `refresh_index` when
-  the file list is stale.
-- Use `build_deep_index` with `max_workers=1` only when you need symbol data.
-  Then use `get_file_summary` and `get_symbol_body`. Do not rebuild before each
-  search. Rebuild symbol data after source changes if you need current symbols.
-- Hidden paths and some languages have limited coverage. Use native search when
-  required files are absent or the server is unavailable. State the reason.
+- Use Repomix for repository overviews and searches across many files. Follow
+  the `repomix-explorer` skill. Run the installed `repomix` CLI, not
+  `npx repomix@latest`. Do not add project config files.
+- Start at the project root. Limit the pack with `--include` and `--ignore`. Use
+  `repomix --include 'src/**' --style xml --output <temp-file>` as a template.
+  Use a unique temporary file outside the repository. Keep the default ignore
+  rules and security checks on.
+- For GitHub repository overviews and searches across many files, use
+  `repomix --remote owner/repo --style xml --output <temp-file>`. Use a unique
+  file in the system temporary directory. Use `--remote-branch` to select a
+  branch, tag, or commit. Do not enable `--remote-trust-config`.
+- Search the pack with `rg`. Read only the sections you need. Use `--compress`
+  for structure only. Read the source for implementation details. Make a new
+  pack after source changes if you still need it. Remove it when done.
+- For a known path, a single symbol, or an `AGENTS.md`-only edit, use `read`,
+  `rg`, or `fd` directly. Use these tools also if Repomix omits a required file
+  or is unavailable. Use `git ls-files` for an exact list of tracked files.
 - Inspect existing callers, types, tests, and configuration before editing.
 - Make smallest complete change. Reuse existing code before adding helpers,
   abstractions, dependencies, or configuration.

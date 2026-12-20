@@ -38,10 +38,6 @@
       "shadcn": {
         "command": ["bun", "x", "shadcn@latest", "mcp"],
         "type": "local"
-      },
-      "code-index-mcp": {
-        "type": "local",
-        "command": ["/home/karyana/.local/bin/code-index-mcp"]
       }
     }
   },
